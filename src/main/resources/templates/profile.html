@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>MONSITE — Profil</title>
+        <link rel="stylesheet"
+              th:href="@{/css/style.css}">
+    </head>
+
+    <body>
+        <main class="container">
+            <h1>Authentification réussie</h1>
+
+            <img th:if="${picture != null}" th:src="${picture}" class="profile-picture" alt="Photo de profil">
+            <section class="profile-information">
+
+                <img th:if="${user.pictureUrl() != null}"
+                     th:src="${user.pictureUrl()}"
+                     class="profile-picture"
+                     alt="Photo de profil">
+
+                <p>
+                    <strong>Nom :</strong>
+                    <span th:text="${user.name()}">
+                        Nom de l’utilisateur
+                    </span>
+                </p>
+
+                <p>
+                    <strong>Courriel :</strong>
+                    <span th:if="${user.email() != null}" th:text="${user.email()}">
+                                Courriel
+                    </span>
+
+                    <span th:if="${user.email() == null}"> Non fourni par le fournisseur
+                    </span>
+                </p>
+                <p>
+                    <strong>Fournisseur :</strong>
+                    <span th:text="${user.provider()}"> Fournisseur
+                    </span>
+                </p>
+                <p>
+                    <strong>Identifiant chez le fournisseur :</strong>
+                    <span th:text="${user.providerUserId()}"> Identifiant
+                    </span>
+                </p>
+
+            </section>
+
+            <details class="attributes">
+                <summary>
+                    Afficher les attributs reçus du fournisseur
+                </summary>
+                <pre th:text="${attributes}"></pre>
+            </details>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="logout-button">
+                    Se déconnecter
+                </button>
+            </form>
+        </main>
+    </body>
+</html>

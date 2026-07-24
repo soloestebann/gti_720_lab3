@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0">
+        <title>MONSITE — Connexion</title>
+        <link rel="stylesheet"
+              th:href="@{/css/style.css}">
+    </head>
+
+    <body>
+        <main class="container">
+
+            <h1>MONSITE</h1>
+            <p class="description">
+                Connectez-vous avec un fournisseur d’identité.
+            </p>
+            <div class="login-buttons">
+                <a class="login-button google-button"
+                   th:href="@{/oauth2/authorization/google}"> Se connecter avec Google
+                </a>
+
+                <a class="login-button github-button"
+                   th:href="@{/oauth2/authorization/github}">
+                    Se connecter avec GitHub
+                </a>
+            </div>
+        </main>
+    </body>
+</html>
