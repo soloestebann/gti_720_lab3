@@ -35,11 +35,16 @@ public class SecurityConfig {
                     .defaultSuccessUrl("/profile", true)
             )
 
+            .sessionManagement(session -> session
+                .invalidSessionUrl("/?expired=true")
+            )
+
             // Configuration de la déconnexion locale
             .logout(logout -> logout
                     .logoutSuccessUrl("/")
                     .invalidateHttpSession(true)
                     .clearAuthentication(true)
+                    .deleteCookies("JSESSIONID")
                     .permitAll()
             );
 

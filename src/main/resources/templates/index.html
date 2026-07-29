@@ -18,6 +18,13 @@
             <p class="description">
                 Connectez-vous avec un fournisseur d’identité.
             </p>
+
+            <p th:if="${param.expired}"
+               class="session-expired">
+                Votre session a expiré après une minute d’inactivité.
+                Veuillez vous reconnecter.
+            </p>
+
             <div class="login-buttons">
                 <a class="login-button google-button"
                    th:href="@{/oauth2/authorization/google}"> Se connecter avec Google

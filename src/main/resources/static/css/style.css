@@ -118,3 +118,14 @@ pre {
 .logout-button:hover {
     background-color: #b91c1c;
 }
+
+.session-expired {
+    margin: 20px 0;
+    padding: 12px;
+
+    color: #991b1b;
+    background-color: #fee2e2;
+
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+}
