@@ -69,6 +69,15 @@ h1 {
     background-color: #111827;
 }
 
+.idperso-button {
+    margin-top: 12px;
+    background-color: #2563eb;
+}
+
+.idperso-button:hover {
+    background-color: #1d4ed8;
+}
+
 .profile-picture {
     width: 110px;
     height: 110px;

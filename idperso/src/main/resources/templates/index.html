@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDPERSO — Accueil</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="container">
+    <h1>IDPERSO</h1>
+    <p class="description">
+        Fournisseur d’identité simple du laboratoire GTI719.
+    </p>
+
+    <div class="actions">
+        <a class="button primary" th:href="@{/login}">Se connecter</a>
+        <a class="button secondary" th:href="@{/register}">Créer un compte</a>
+    </div>
+</main>
+</body>
+</html>
