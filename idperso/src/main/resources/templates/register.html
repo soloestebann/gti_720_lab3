@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDPERSO — Créer un compte</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="container">
+    <h1>Créer un compte</h1>
+
+    <form th:action="@{/register}" th:object="${registrationForm}"
+          method="post" class="form">
+        <label for="name">Nom</label>
+        <input id="name" th:field="*{name}" type="text" required>
+        <p class="field-error" th:errors="*{name}"></p>
+
+        <label for="email">Courriel</label>
+        <input id="email" th:field="*{email}" type="email" required>
+        <p class="field-error" th:errors="*{email}"></p>
+
+        <label for="password">Mot de passe</label>
+        <input id="password" th:field="*{password}" type="password" required>
+        <p class="field-error" th:errors="*{password}"></p>
+
+        <label for="passwordConfirmation">Confirmer le mot de passe</label>
+        <input id="passwordConfirmation" th:field="*{passwordConfirmation}"
+               type="password" required>
+        <p class="field-error" th:errors="*{passwordConfirmation}"></p>
+
+        <button type="submit" class="button primary">Créer le compte</button>
+    </form>
+
+    <p class="footer-link">
+        Déjà inscrit ? <a th:href="@{/login}">Se connecter</a>
+    </p>
+</main>
+</body>
+</html>

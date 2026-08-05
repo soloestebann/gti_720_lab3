@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDPERSO — Connexion</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="container">
+    <h1>Connexion IDPERSO</h1>
+
+    <p th:if="${param.registered}" class="success">
+        Compte créé. Vous pouvez maintenant vous connecter.
+    </p>
+    <p th:if="${param.error}" class="error">
+        Courriel ou mot de passe incorrect.
+    </p>
+    <p th:if="${param.logout}" class="success">
+        Vous êtes déconnecté.
+    </p>
+
+    <form th:action="@{/login}" method="post" class="form">
+        <label for="username">Courriel</label>
+        <input id="username" name="username" type="email" required autofocus>
+
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password" required>
+
+        <button type="submit" class="button primary">Se connecter</button>
+    </form>
+
+    <p class="footer-link">
+        Nouveau sur IDPERSO ? <a th:href="@{/register}">Créer un compte</a>
+    </p>
+</main>
+</body>
+</html>
